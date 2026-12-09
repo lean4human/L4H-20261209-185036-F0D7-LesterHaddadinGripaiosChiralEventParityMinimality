@@ -24,6 +24,30 @@
           "value": "共同零点结论适用于任意一对连续、满足对称性且宇称奇的观测量。它与原文的两个三元集一起确定了覆盖所有手征事件所需的最少变量数。"
         }
       },
+      "review": {
+        "boundary_cases": "Full-domain membership admits zero and null momenta. The collision boundary at Gram equality is outside the collision domain. Achiral zeros do not meet the witness condition.",
+        "correspondence": {
+          "conclusion": "For every admissible pair on either selected domain there exists one chiral event in that domain where both values vanish. Padding with zeros covers families of size zero or one.",
+          "correspondence": "Negating sufficiency of an arbitrary pair yields simultaneous zeros at a chiral event. Restricting ambient functions to the selected domain or extending domain functions by zero preserves admissibility, since the action and parity preserve the domain.",
+          "definitions": "Section 2.4 defines sufficiency and admissibility conditions. Definitions 3.1 through 3.4 give the real momenta and forward cone, Definitions 3.11 and 3.14 through 3.16 give the group and chirality, Definition 3.23 gives collisions, and Definitions 3.40 through 3.41 give the two domains.",
+          "hypotheses": "Each real observable is continuous in the domain’s subspace topology, invariant under one common proper orthochronous Lorentz transformation and both independent swaps, and odd under spatial parity.",
+          "reviewer": "site-review-SkTOU4EeZ5Q2idzlx-b8corvUAPUnhTfxuxR86TydVE",
+          "scope": "The target covers the missing lower bound for both four-momentum domains. The paper’s Lemma 5.1 and Corollary 5.4 supply the upper bounds, giving the cardinality-three consequence.",
+          "source_statement": "The conjecture in arXiv:2008.05206v6, Section 2.9, p. 9, says that no family with one or two variables and all the required properties is sufficient on the pertinent domain of either triple."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib. The source correspondence relies on Sections 2.4 and 2.9, the domain and symmetry definitions of Section 3 and the upper bounds in Section 5.1. The fixed TrureTuring declaration is cited by the separate proof file.",
+        "domains": "The ambient type lists four real four-vectors. The full domain is their closed forward cone product and the collision domain further imposes the strict Gram inequality on the first pair.",
+        "evidence": {
+          "audit_sha256": "2a468c445132d85464c85cdf5fa641efd992daaad8f54e3e1d39669aa0c1a13f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "257e0627b3d80c795362626acaba182b1d7dfb5daf81ffab117c8e00665e6cb5"
+        },
+        "nonvacuity": "The zero pair satisfies the hypotheses on both domains. The recorded upstream chiral collision family provides chiral events common to both domains.",
+        "preparer": "site-publication-fe654d43cb7da25d3334ddada351d30e9e31ce13",
+        "reviewer": "site-review-SkTOU4EeZ5Q2idzlx-b8corvUAPUnhTfxuxR86TydVE",
+        "source_sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd",
+        "target_digest": "083ac24cd12458d87a6ff47527b778f133ac7f2a8bb3aa625416ebe21fddaf92"
+      },
       "source": {
         "authors": [
           "Christopher G. Lester",
@@ -36,7 +60,7 @@
         "revision": "fe654d43cb7da25d3334ddada351d30e9e31ce13",
         "sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "083ac24cd12458d87a6ff47527b778f133ac7f2a8bb3aa625416ebe21fddaf92"
     }
   }
