@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ambient event space is $E=(\\mathbb{R}^4)^4$.",
+      "id": "event-space",
+      "lean_fragment": "/-- Four ordered momenta p, q, a, b with the energy in component zero. -/\nabbrev ParityMinimalityEvent := Fin 4 → Fin 4 → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u=(u_0,\\mathbf u)$ and $v=(v_0,\\mathbf v)$ write $u\\cdot v=u_0v_0-\\mathbf u\\cdot\\mathbf v$ and $u^2=u\\cdot u$. The full domain consists of events for which each of $p,q,a,b$ lies in the closed forward cone $u_0\\ge 0$, $\\|\\mathbf u\\|^2\\le u_0^2$, including the zero four-vector.",
+      "id": "forward-cone",
+      "lean_fragment": "noncomputable def parityMinimalityDot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\ndef parityMinimalityForwardCone : Set (Fin 4 → ℝ) := {x |\n  0 ≤ x 0 ∧ x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 ≤ x 0 ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The collision subdomain adds $p^2q^2<(p\\cdot q)^2$.",
+      "id": "collision-domain",
+      "lean_fragment": "def parityMinimalityCollisionEvents : Set ParityMinimalityEvent := {x |\n  x ∈ parityMinimalityAllEvents ∧ parityMinimalityDot (x 0) (x 0) * parityMinimalityDot (x 1) (x 1) <\n    parityMinimalityDot (x 0) (x 1) ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symmetry group is $SO^+(1,3)\\times S_2\\times S_2$. A matrix $\\Lambda\\in SO^+(1,3)$ satisfies $\\Lambda^{\\mathsf T}\\eta\\Lambda=\\eta$, $\\det\\Lambda=1$, and $\\Lambda_{00}>0$, with $\\eta=\\operatorname{diag}(1,-1,-1,-1)$.",
+      "id": "lorentz-group",
+      "lean_fragment": "def parityMinimalityProperOrthochronous : Set (Matrix (Fin 4) (Fin 4) ℝ) := {lam |\n  lam.transpose * parityMinimalityMetric * lam = parityMinimalityMetric ∧\n    Matrix.det lam = 1 ∧ 0 < lam 0 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $\\Lambda$ acts on all four momenta. The two permutation factors independently interchange $p,q$ and $a,b$.",
+      "id": "permutations",
+      "lean_fragment": "noncomputable def parityMinimalityAct (lam : Matrix (Fin 4) (Fin 4) ℝ)\n    (sigma tau : Equiv.Perm (Fin 2)) (x : ParityMinimalityEvent) : ParityMinimalityEvent :=\n  ![Matrix.mulVec lam (x (Fin.castAdd 2 (sigma 0))),\n    Matrix.mulVec lam (x (Fin.castAdd 2 (sigma 1))),\n    Matrix.mulVec lam (x (Fin.natAdd 2 (tau 0))),\n    Matrix.mulVec lam (x (Fin.natAdd 2 (tau 1)))]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Parity $\\mathcal P$ fixes energies and negates spatial momenta. An event $x$ is chiral if no allowed symmetry $g$ satisfies $g x=\\mathcal P x$.",
+      "id": "parity-and-chirality",
+      "lean_fragment": "def parityMinimalityChiral (x : ParityMinimalityEvent) : Prop :=\n  ¬ ∃ lam ∈ parityMinimalityProperOrthochronous, ∃ sigma tau,\n      parityMinimalityAct lam sigma tau x = parityMinimalityReverse x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $f_i$ is a function $E\\to\\mathbb R$ continuous on $\\Omega$ for the topology inherited from $E$.",
+      "id": "reality-and-continuity",
+      "lean_fragment": "def parityMinimalityAdmissible (om : Set ParityMinimalityEvent)\n    (f : ParityMinimalityEvent → ℝ) : Prop :=\n  ContinuousOn f om ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $x\\in\\Omega$ and all allowed $g$, it satisfies $f_i(g x)=f_i(x)$ and $f_i(\\mathcal P x)=-f_i(x)$.",
+      "id": "invariance-and-oddness",
+      "lean_fragment": "    (∀ x ∈ om, ∀ lam ∈ parityMinimalityProperOrthochronous, ∀ sigma tau,\n      f (parityMinimalityAct lam sigma tau x) = f x) ∧\n    (∀ x ∈ om, f (parityMinimalityReverse x) = -f x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the lower bound that makes these triples minimal. For each of the two domains $\\Omega$ and every pair $f_1,f_2$ of real observables that are continuous, invariant under the specified symmetries, and parity odd on $\\Omega$, show that there is a chiral event $x\\in\\Omega$ with\n$$\nf_1(x)=f_2(x)=0.\n$$",
+      "id": "two-variable-obstruction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ om ∈ ({parityMinimalityAllEvents, parityMinimalityCollisionEvents} : Set (Set ParityMinimalityEvent)),\n    ∀ f₁ f₂, parityMinimalityAdmissible om f₁ → parityMinimalityAdmissible om f₂ →\n      ∃ x ∈ om, parityMinimalityChiral x ∧ f₁ x = 0 ∧ f₂ x = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe654d43cb7da25d3334ddada351d30e9e31ce13",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the missing lower bound as a chiral common zero for every admissible pair on each domain. Together with the paper’s sufficient triples it implies minimum cardinality three.",
+      "credit": "Christopher G. Lester, Ward Haddadin and Ben Gripaios pose the conjecture in arXiv:2008.05206v6, Section 2.9, and establish the upper bounds in Lemma 5.1 and Corollary 5.4. The fixed TrureTuring declaration D5.S3.Geometry.Lorentz.ChiralEventParityMinimality.result proves the lower bound.",
+      "motivation": "Determine how many continuous real observables respecting the event symmetries are needed to detect every chiral event with two interchangeable pairs.",
+      "statement": "For an event $x=(p,q,a,b)$ with two interchangeable pairs, consider either the full domain $\\Omega_{(pq)(ab)X}$ of forward-cone four-momenta or its collision subdomain $\\Omega_{(pq)\\to(ab)X}$. A family is sufficient on a domain if at least one of its observables is nonzero at every chiral event there. The paper gives a sufficient triple on each domain, namely $S$ on the full domain and $\\widehat S$ on the collision domain.\n\nProve the lower bound that makes these triples minimal. For each of the two domains $\\Omega$ and every pair $f_1,f_2$ of real observables that are continuous, invariant under the specified symmetries, and parity odd on $\\Omega$, show that there is a chiral event $x\\in\\Omega$ with\n$$\nf_1(x)=f_2(x)=0.\n$$\nTogether with the exhibited triples, this gives minimum cardinality three on each domain.",
+      "title": "Lester–Haddadin–Gripaios parity-variable minimality conjecture for two interchangeable pairs"
+    },
+    "zh": {
+      "contribution": "冻结命题把所缺的下界表述为两个域上任意一对合格变量都在某个手征事件处同时取零。结合论文的充分三元集，两个域的最小基数均为三。",
+      "credit": "Christopher G. Lester、Ward Haddadin 和 Ben Gripaios 在 arXiv:2008.05206v6 第 2.9 节提出猜想，在引理 5.1 和推论 5.4 给出上界。TrureTuring 的固定声明 D5.S3.Geometry.Lorentz.ChiralEventParityMinimality.result 证明下界。",
+      "motivation": "确定两对可交换粒子的事件中，需要多少个连续、实值、满足指定对称性且宇称奇的观测量，才能覆盖每个手征事件。",
+      "statement": "设事件 $x=(p,q,a,b)$ 有两对可交换粒子。考虑前向锥四动量的全域 $\\Omega_{(pq)(ab)X}$ 及其碰撞子域 $\\Omega_{(pq)\\to(ab)X}$。若一个变量族在该域的每个手征事件上至少有一个变量取非零值，就称这个变量族在该域上充分。论文分别给出了全域上的充分三元集 $S$ 和碰撞子域上的充分三元集 $\\widehat S$。\n\n证明这两个三元集的最小性所需的下界。对上述任一域 $\\Omega$ 和任意两个在 $\\Omega$ 上连续、在指定对称变换下不变且宇称奇的实值观测量 $f_1,f_2$，证明存在手征事件 $x\\in\\Omega$，使得\n$$\nf_1(x)=f_2(x)=0.\n$$\n结合论文给出的两个三元集，可知这两个域上充分变量族的最小基数各为三。",
+      "title": "Lester–Haddadin–Gripaios 两对可交换粒子事件的宇称奇变量最小性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185036-F0D7-LesterHaddadinGripaiosChiralEventParityMinimality",
+  "review_scope": {
+    "boundary_cases": "Full-domain membership admits zero and null momenta. The collision boundary at Gram equality is outside the collision domain. Achiral zeros do not meet the witness condition.",
+    "correspondence": {
+      "conclusion": "For every admissible pair on either selected domain there exists one chiral event in that domain where both values vanish. Padding with zeros covers families of size zero or one.",
+      "correspondence": "Negating sufficiency of an arbitrary pair yields simultaneous zeros at a chiral event. Restricting ambient functions to the selected domain or extending domain functions by zero preserves admissibility, since the action and parity preserve the domain.",
+      "definitions": "Section 2.4 defines sufficiency and admissibility conditions. Definitions 3.1 through 3.4 give the real momenta and forward cone, Definitions 3.11 and 3.14 through 3.16 give the group and chirality, Definition 3.23 gives collisions, and Definitions 3.40 through 3.41 give the two domains.",
+      "hypotheses": "Each real observable is continuous in the domain’s subspace topology, invariant under one common proper orthochronous Lorentz transformation and both independent swaps, and odd under spatial parity.",
+      "reviewer": "site-review-SkTOU4EeZ5Q2idzlx-b8corvUAPUnhTfxuxR86TydVE",
+      "scope": "The target covers the missing lower bound for both four-momentum domains. The paper’s Lemma 5.1 and Corollary 5.4 supply the upper bounds, giving the cardinality-three consequence.",
+      "source_statement": "The conjecture in arXiv:2008.05206v6, Section 2.9, p. 9, says that no family with one or two variables and all the required properties is sufficient on the pertinent domain of either triple."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. The source correspondence relies on Sections 2.4 and 2.9, the domain and symmetry definitions of Section 3 and the upper bounds in Section 5.1. The fixed TrureTuring declaration is cited by the separate proof file.",
+    "domains": "The ambient type lists four real four-vectors. The full domain is their closed forward cone product and the collision domain further imposes the strict Gram inequality on the first pair.",
+    "nonvacuity": "The zero pair satisfies the hypotheses on both domains. The recorded upstream chiral collision family provides chiral events common to both domains.",
+    "preparer": "site-publication-fe654d43cb7da25d3334ddada351d30e9e31ce13",
+    "reviewer": "site-review-SkTOU4EeZ5Q2idzlx-b8corvUAPUnhTfxuxR86TydVE",
+    "source_sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd",
+    "target_digest": "083ac24cd12458d87a6ff47527b778f133ac7f2a8bb3aa625416ebe21fddaf92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christopher G. Lester",
+      "Ward Haddadin",
+      "Ben Gripaios"
+    ],
+    "locator": "§2.9, p. 9, the bullet beginning “No claim is made that either set S or Ŝ is globally minimal”. The v6 TeX source is introduction.tex, lines 103–104.",
+    "path": "README.md",
+    "prior_credit": "Lester, Haddadin, and Gripaios posed the lower-bound question for both domains and supplied the matching upper bounds in Lemma 5.1 and Corollary 5.4. TrureTuring proves the two-variable obstruction for both domains in D5.S3.Geometry.Lorentz.ChiralEventParityMinimality.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "fe654d43cb7da25d3334ddada351d30e9e31ce13",
+    "sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd"
+  },
+  "source_digest": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd",
+  "sources": {
+    "README.md": {
+      "sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Four ordered momenta p, q, a, b with the energy in component zero. -/\nabbrev ParityMinimalityEvent := Fin 4 → Fin 4 → ℝ\n\nnoncomputable def parityMinimalityMetric : Matrix (Fin 4) (Fin 4) ℝ :=\n  Matrix.diagonal ![1, -1, -1, -1]\n\nnoncomputable def parityMinimalityDot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\ndef parityMinimalityForwardCone : Set (Fin 4 → ℝ) := {x |\n  0 ≤ x 0 ∧ x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 ≤ x 0 ^ 2}\n\n/-- The proper orthochronous Lorentz transformations for signature (+, -, -, -). -/\ndef parityMinimalityProperOrthochronous : Set (Matrix (Fin 4) (Fin 4) ℝ) := {lam |\n  lam.transpose * parityMinimalityMetric * lam = parityMinimalityMetric ∧\n    Matrix.det lam = 1 ∧ 0 < lam 0 0}\n\nnoncomputable def parityMinimalityReverseMomentum (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  ![x 0, -x 1, -x 2, -x 3]\n\nnoncomputable def parityMinimalityReverse (x : ParityMinimalityEvent) : ParityMinimalityEvent :=\n  ![parityMinimalityReverseMomentum (x 0), parityMinimalityReverseMomentum (x 1),\n  parityMinimalityReverseMomentum (x 2), parityMinimalityReverseMomentum (x 3)]\n\n/-- One Lorentz transformation on every momentum and independent permutations of the two pairs. -/\nnoncomputable def parityMinimalityAct (lam : Matrix (Fin 4) (Fin 4) ℝ)\n    (sigma tau : Equiv.Perm (Fin 2)) (x : ParityMinimalityEvent) : ParityMinimalityEvent :=\n  ![Matrix.mulVec lam (x (Fin.castAdd 2 (sigma 0))),\n    Matrix.mulVec lam (x (Fin.castAdd 2 (sigma 1))),\n    Matrix.mulVec lam (x (Fin.natAdd 2 (tau 0))),\n    Matrix.mulVec lam (x (Fin.natAdd 2 (tau 1)))]\n\ndef parityMinimalityChiral (x : ParityMinimalityEvent) : Prop :=\n  ¬ ∃ lam ∈ parityMinimalityProperOrthochronous, ∃ sigma tau,\n      parityMinimalityAct lam sigma tau x = parityMinimalityReverse x\n\ndef parityMinimalityAllEvents : Set ParityMinimalityEvent :=\n  {x | ∀ i, x i ∈ parityMinimalityForwardCone}\n\n/-- The collision subdomain cut out by the strict Minkowski Gram inequality. -/\ndef parityMinimalityCollisionEvents : Set ParityMinimalityEvent := {x |\n  x ∈ parityMinimalityAllEvents ∧ parityMinimalityDot (x 0) (x 0) * parityMinimalityDot (x 1) (x 1) <\n    parityMinimalityDot (x 0) (x 1) ^ 2}\n\ndef parityMinimalityAdmissible (om : Set ParityMinimalityEvent)\n    (f : ParityMinimalityEvent → ℝ) : Prop :=\n  ContinuousOn f om ∧\n    (∀ x ∈ om, ∀ lam ∈ parityMinimalityProperOrthochronous, ∀ sigma tau,\n      f (parityMinimalityAct lam sigma tau x) = f x) ∧\n    (∀ x ∈ om, f (parityMinimalityReverse x) = -f x)\n\n/-- On either domain, every admissible pair has a common zero at a chiral event. -/\ndef wishpool_target_prop : Prop :=\n  ∀ om ∈ ({parityMinimalityAllEvents, parityMinimalityCollisionEvents} : Set (Set ParityMinimalityEvent)),\n    ∀ f₁ f₂, parityMinimalityAdmissible om f₁ → parityMinimalityAdmissible om f₂ →\n      ∃ x ∈ om, parityMinimalityChiral x ∧ f₁ x = 0 ∧ f₂ x = 0\n",
+    "state": "preparing",
+    "target_digest": "083ac24cd12458d87a6ff47527b778f133ac7f2a8bb3aa625416ebe21fddaf92"
+  },
+  "target_id": "proposition"
+}

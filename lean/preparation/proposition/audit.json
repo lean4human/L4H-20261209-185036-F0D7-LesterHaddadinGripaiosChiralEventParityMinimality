@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real ambient type permits zero or repeated vectors, and the domain predicates determine which of those tuples qualify.",
+      "clause": "event-space",
+      "conclusion": "The witness carries exactly the ordered coordinates of the four observed objects in Definitions 3.40 and 3.41.",
+      "definitions": "The outer Fin 4 orders p, q, a, b. The inner Fin 4 lists energy at zero and the three real spatial coordinates at one through three.",
+      "dependencies": "Definitions 3.1, 3.2, 3.40 and 3.41 and Appendix A.2 specify the real Cartesian coordinates and the four observed momenta.",
+      "hypotheses": "The event type gives the ambient product space. Domain membership separately requires all four entries to lie in the forward cone.",
+      "nonvacuity": "The ambient space includes the zero tuple and the positive-energy configurations that occur in the source domains.",
+      "quantifiers": "The two domains use the same type for every ordered tuple of four real four-momenta.",
+      "scope_and_credit": "The authors’ fixed symmetry group is encoded separately. The paper’s X denotes untracked objects and gives no fifth coordinate in this event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict inequalities retain future null momenta and zero. Definition 3.4 explicitly includes the zero vector in the null cone.",
+      "clause": "forward-cone",
+      "conclusion": "Every witness in the full domain has all four entries in the closed forward cone, including when the collision domain is selected.",
+      "definitions": "The first term is the energy product. The remaining three terms subtract the Euclidean spatial scalar product. The cone bounds the sum of the three squares by the energy squared.",
+      "dependencies": "Definitions 3.1 through 3.4, Appendix A.2 and the metric signature in Appendix A.3, equation (236), give the energy and norm conditions.",
+      "hypotheses": "Each vector must have nonnegative energy and nonnegative Minkowski square. These are equivalent to the source mass parametrization with m at least zero.",
+      "nonvacuity": "The cone includes zero, all strictly timelike future-directed vectors and forward null vectors. Chirality is a separate witness condition.",
+      "quantifiers": "Membership in the full domain tests every one of the four momentum entries via the universal index in parityMinimalityAllEvents.",
+      "scope_and_credit": "The source permits different masses for the different entries. This predicate implements the authors’ closed forward cone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality excludes linearly dependent incoming pairs from the collision domain. Null incoming momenta remain eligible when the strict inequality holds.",
+      "clause": "collision-domain",
+      "conclusion": "A collision-domain witness is subject to the strict inequality p²q² < (p·q)², with the same pair permutation and chirality tests as the full domain.",
+      "definitions": "The two self-products are p squared and q squared. Their product is compared with the square of the mixed Minkowski product.",
+      "dependencies": "Definition 3.23 gives the inequality and Definition 3.40 applies it to the partition with two pairs. Definition 3.41 gives the full domain.",
+      "hypotheses": "Collision membership is the conjunction of full-domain membership and the strict Minkowski Gram inequality from Definition 3.23.",
+      "nonvacuity": "The fixed source declaration family_mem_collision exhibits collision members and family_chiral verifies chirality on that family.",
+      "quantifiers": "The strict inequality is tested on the first two momenta of each collision event and the forward cone test still applies to all four entries.",
+      "scope_and_credit": "The collision notation is the authors’ domain definition with untracked X. The encoded conditions are the forward cone and the strict inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and proper spatial rotations satisfy all three tests. Space inversion fails the determinant test and time reversal fails time orientation.",
+      "clause": "lorentz-group",
+      "conclusion": "The formal symmetry uses the proper time-orientation-preserving action on the four-vectors, as in the authors’ Definition 3.11.",
+      "definitions": "The metric is diagonal with entries 1, −1, −1, −1. Metric preservation, determinant one and positive time component specify the identity component.",
+      "dependencies": "Definitions 3.11 and 3.40 through 3.41 select the Lorentz identity component. Appendix A.3, equation (236), gives the signature.",
+      "hypotheses": "A matrix used by the action is admissible exactly when all three Lorentz membership conditions hold for the same matrix.",
+      "nonvacuity": "The identity matrix satisfies the three conditions, and ordinary proper spatial rotations give further allowable matrices.",
+      "quantifiers": "Invariance ranges over every matrix in the proper orthochronous Lorentz group. Chirality excludes every such matrix paired with possible swaps.",
+      "scope_and_credit": "The coordinate criteria describe the standard matrix group chosen by the authors. The two permutation factors are implemented by the action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either pair may be left fixed or swapped. Equal momenta within a pair can be swapped without changing the ordered tuple’s values.",
+      "clause": "permutations",
+      "conclusion": "The action represents exactly the two independent swaps used for invariance and for orbit equivalence with the parity image.",
+      "definitions": "The two Fin 2 permutations index the first two and last two elements of Fin 4 respectively. Matrix.mulVec applies the common matrix to each.",
+      "dependencies": "Definition 3.11 specifies coherent action and blockwise permutations. Definitions 3.40 and 3.41 specify the partition (2,2).",
+      "hypotheses": "The momenta come in the blocks (p,q) and (a,b). One Lorentz matrix acts coherently on the four reordered entries.",
+      "nonvacuity": "Identity permutations and both possible swaps give the four combinations of the two allowed factors.",
+      "quantifiers": "For each allowable matrix the target considers every independent choice of the permutations sigma and tau.",
+      "scope_and_credit": "The action realizes the authors’ two copies of the two-object permutation group and the common Lorentz action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity realizes the parity image of the all-zero event. Lemma 4.1 places every noncollision event of this full domain in the achiral class.",
+      "clause": "parity-and-chirality",
+      "conclusion": "The existence claim requires a chiral witness in exactly the sense of Corollary 3.19, with every symmetry excluded.",
+      "definitions": "parityMinimalityReverse reverses the three spatial components of every momentum with the energy fixed. Chiral is negated orbit equivalence.",
+      "dependencies": "Definitions 3.14 through 3.16 and Corollary 3.19 specify the orbit criterion. Frozen Target lines 20 through 25 implement the parity map.",
+      "hypotheses": "The allowed symmetry group is fixed for both domains. Its action and the parity map preserve the selected domain.",
+      "nonvacuity": "The fixed upstream declarations family_mem_collision and family_chiral certify chiral members in the collision subdomain of the full domain.",
+      "quantifiers": "For a fixed event the test excludes the existence of any allowed matrix and any pair of swaps that produce its parity image.",
+      "scope_and_credit": "This is the authors’ chirality with respect to the chosen subgroup. It is a predicate on events equipped with that fixed action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values outside the chosen domain can be supplied by zero extension. All continuity requirements in the target are relative to the chosen domain.",
+      "clause": "reality-and-continuity",
+      "conclusion": "The lower bound covers every pair of observables with these domainwise conditions and the two symmetry laws in admissibility.",
+      "definitions": "The observable type has the ambient event space as domain and the reals as codomain. ContinuousOn uses the induced topology on the chosen event domain.",
+      "dependencies": "Section 2.4 supplies reality and continuity. Domain closure under the symmetry and parity makes restriction and zero extension preserve the laws.",
+      "hypotheses": "Sections 2.4 and 2.6 require real values and continuity on the class of events. The target tests continuity on the selected domain.",
+      "nonvacuity": "The zero observable and a second copy are admissible on both event domains. The common-zero witness must still separately satisfy chirality.",
+      "quantifiers": "For each selected domain the target takes an arbitrary ordered pair of real-valued observables and requires admissibility for each member.",
+      "scope_and_credit": "The ambient function convention gives the same domainwise question through restriction and extension. The authors supply the continuity requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an achiral event these two laws force each observable to be zero over the reals, so the separate chirality requirement on the witness matters.",
+      "clause": "invariance-and-oddness",
+      "conclusion": "Both input observables have the exact transformation laws required by Section 2.4 on the chosen event domain.",
+      "definitions": "Invariance equates the value at the transformed event with the original value. Parity oddness equates the value at the parity image with its negative.",
+      "dependencies": "Section 2.4 gives both laws. Definition 3.11 fixes the action, Definition 3.15 fixes parity and Definition 3.23 gives domain membership.",
+      "hypotheses": "Closure follows from Lorentz preservation of the forward cone and dot products, symmetry of the Gram inequality in p and q, and parity preservation of the cone and the Gram products.",
+      "nonvacuity": "The constant zero observable satisfies both laws. The paper’s sufficient triples give additional examples on their corresponding domains.",
+      "quantifiers": "For each admissible observable and every event of the selected domain, invariance ranges over all allowed matrices and both permutations. Oddness holds at every such event.",
+      "scope_and_credit": "The authors require both laws under the fixed allowed actions. The target enforces them for each component of the tested pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Padding a singleton or the empty family with zero observables yields a tested pair. The common-zero condition keeps the original insufficiency criterion for those families.",
+      "clause": "two-variable-obstruction",
+      "conclusion": "Both equalities hold at the same chiral event. This gives the conjectured direction and excludes every sufficient family of at most two members.",
+      "definitions": "A pair is sufficient when at least one observable is nonzero at every chiral event of the domain. Its failure is a chiral event with both evaluations zero.",
+      "dependencies": "Section 2.9 poses the lower bound and Section 2.4 defines sufficiency and minimality. Lemma 5.1 and Corollary 5.4 provide the respective upper bounds.",
+      "hypotheses": "Full-domain or collision-domain membership is selected first, and each observable then satisfies reality, continuity, invariance and parity oddness on that domain.",
+      "nonvacuity": "The source treats chiral events of the collision class and the fixed upstream chiral family lies there. The theorem is a genuine existence statement on both domains.",
+      "quantifiers": "For every domain in the two-element set and every pair of individually admissible observables, the target existentially quantifies a witness that may depend on the domain and the pair.",
+      "scope_and_credit": "Lester, Haddadin and Gripaios posed the conjecture and proved the upper bounds. TrureTuring result at the pinned revision supplies the lower bound for both domains.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "257e0627b3d80c795362626acaba182b1d7dfb5daf81ffab117c8e00665e6cb5",
+  "repository": "lean4human/L4H-20261209-185036-F0D7-LesterHaddadinGripaiosChiralEventParityMinimality",
+  "reviewer_operation": "site-review-SkTOU4EeZ5Q2idzlx-b8corvUAPUnhTfxuxR86TydVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v6 conjecture concerns both of the authors’ sufficient triples in Section 2.9. The anchored clauses cover every obligation of the lower bound, including event types, cones, the strict collision condition, the symmetry action, parity, chirality, and every condition on each member of each pair. Negating pair sufficiency gives precisely a chiral common zero, and padding covers smaller families. The already established upper bounds in Lemma 5.1 and Corollary 5.4 justify the equivalent minimum-cardinality reading. Each excerpt occurs verbatim in the frozen README and each Lean fragment occurs verbatim in the frozen Target.",
+  "source_digest": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd",
+  "target_id": "proposition"
+}
