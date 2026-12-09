@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185036-F0D7-LesterHaddadinGripaiosChiralEventParityMinimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an event $x=(p,q,a,b)$ with two interchangeable pairs, consider either the full domain $\\Omega_{(pq)(ab)X}$ of forward-cone four-momenta or its collision subdomain $\\Omega_{(pq)\\to(ab)X}$. A family is sufficient on a domain if at least one of its observables is nonzero at every chiral event there. The paper gives a sufficient triple on each domain, namely $S$ on the full domain and $\\widehat S$ on the collision domain.\n\nProve the lower bound that makes these triples minimal. For each of the two domains $\\Omega$ and every pair $f_1,f_2$ of real observables that are continuous, invariant under the specified symmetries, and parity odd on $\\Omega$, show that there is a chiral event $x\\in\\Omega$ with\n$$\nf_1(x)=f_2(x)=0.\n$$\nTogether with the exhibited triples, this gives minimum cardinality three on each domain.",
+          "title": "Lester–Haddadin–Gripaios parity-variable minimality conjecture for two interchangeable pairs",
+          "value": "The common-zero obstruction applies to every continuous invariant parity-odd pair. It determines the minimum number of observables needed to assign a nonzero value to every chiral event when combined with the two triples in the paper."
+        },
+        "zh": {
+          "statement": "设事件 $x=(p,q,a,b)$ 有两对可交换粒子。考虑前向锥四动量的全域 $\\Omega_{(pq)(ab)X}$ 及其碰撞子域 $\\Omega_{(pq)\\to(ab)X}$。若一个变量族在该域的每个手征事件上至少有一个变量取非零值，就称这个变量族在该域上充分。论文分别给出了全域上的充分三元集 $S$ 和碰撞子域上的充分三元集 $\\widehat S$。\n\n证明这两个三元集的最小性所需的下界。对上述任一域 $\\Omega$ 和任意两个在 $\\Omega$ 上连续、在指定对称变换下不变且宇称奇的实值观测量 $f_1,f_2$，证明存在手征事件 $x\\in\\Omega$，使得\n$$\nf_1(x)=f_2(x)=0.\n$$\n结合论文给出的两个三元集，可知这两个域上充分变量族的最小基数各为三。",
+          "title": "Lester–Haddadin–Gripaios 两对可交换粒子事件的宇称奇变量最小性猜想",
+          "value": "共同零点结论适用于任意一对连续、满足对称性且宇称奇的观测量。它与原文的两个三元集一起确定了覆盖所有手征事件所需的最少变量数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christopher G. Lester",
+          "Ward Haddadin",
+          "Ben Gripaios"
+        ],
+        "locator": "§2.9, p. 9, the bullet beginning “No claim is made that either set S or Ŝ is globally minimal”. The v6 TeX source is introduction.tex, lines 103–104.",
+        "path": "README.md",
+        "prior_credit": "Lester, Haddadin, and Gripaios posed the lower-bound question for both domains and supplied the matching upper bounds in Lemma 5.1 and Corollary 5.4. TrureTuring proves the two-variable obstruction for both domains in D5.S3.Geometry.Lorentz.ChiralEventParityMinimality.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "fe654d43cb7da25d3334ddada351d30e9e31ce13",
+        "sha256": "9e8b055977a41738af0904b9a48d3f2cf01e24a2c7a7e62dc315e50eb5d63ebd"
+      },
+      "state": "preparing",
+      "target_digest": "083ac24cd12458d87a6ff47527b778f133ac7f2a8bb3aa625416ebe21fddaf92"
+    }
+  }
 }
